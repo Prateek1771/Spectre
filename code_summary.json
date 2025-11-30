@@ -1,0 +1,127 @@
+{
+  "project_name": "AI Security Platform with Google ADK",
+  "project_type": "backend",
+  "language": "Python",
+  "framework": "CLI Application with Google ADK Integration",
+  "description": "A production-ready security platform that combines 10 real security scanning tools with Google Gemini Flash 2.0 AI for conversational security analysis",
+  "tech_stack": {
+    "language": "Python 3.10+",
+    "ai_framework": "Google ADK (Agent Development Kit)",
+    "ai_model": "Google Gemini Flash 2.0",
+    "async_library": "asyncio, aiohttp",
+    "web_frameworks": ["FastAPI (dependencies available but CLI only)"],
+    "dependencies": {
+      "core": ["google-generativeai>=0.8.0", "google-genai>=1.0.0"],
+      "networking": ["requests>=2.31.0", "aiohttp>=3.9.0", "httpx>=0.27.0"],
+      "security": ["cryptography>=41.0.0", "pyOpenSSL>=23.3.0"],
+      "parsing": ["beautifulsoup4>=4.12.0", "lxml>=4.9.0"],
+      "dns": ["dnspython>=2.4.2"],
+      "utilities": ["python-dotenv>=1.0.0", "pydantic>=2.5.0"]
+    }
+  },
+  "main_features": [
+    {
+      "name": "Security Scanning",
+      "description": "10 real working security tools that perform actual network analysis",
+      "tools": [
+        "SSL/TLS Analyzer - Certificate expiration, protocol validation, cipher strength",
+        "Security Headers Analyzer - Checks 7 security headers (HSTS, CSP, X-Frame-Options, etc.)",
+        "Port Scanner - Scans 14 common ports for exposed services",
+        "DNS Security Analyzer - SPF, DMARC record checking",
+        "Cookie Security Analyzer - Secure, HttpOnly, SameSite flags",
+        "Form Security Analyzer - CSRF token detection, autocomplete checks",
+        "External Resource Analyzer - HTTP vs HTTPS, SRI validation",
+        "CSP Analyzer - Content Security Policy validation",
+        "Technology Detector - Framework and CMS detection",
+        "Robots.txt Analyzer - Information disclosure detection"
+      ]
+    },
+    {
+      "name": "AI-Powered Analysis",
+      "description": "Google Gemini Flash 2.0 integration for conversational security assistance",
+      "capabilities": [
+        "Natural language security queries",
+        "Automatic tool orchestration via Google ADK",
+        "Vulnerability explanation and remediation guides",
+        "Code examples in multiple languages",
+        "OWASP Top 10 reference",
+        "CVE/CWE database integration"
+      ]
+    },
+    {
+      "name": "CLI Interface",
+      "description": "Interactive command-line interface with multiple modes",
+      "modes": [
+        "Quick Scan - Fast security assessment",
+        "Chat Mode - Interactive AI conversation",
+        "Vulnerability Info - Learn about specific vulnerabilities",
+        "Compare Scans - Track improvements over time"
+      ]
+    }
+  ],
+  "architecture": {
+    "entry_point": "main.py",
+    "main_modules": {
+      "cli": "main.py - SecurityPlatformCLI class",
+      "agent": "adk/security_agent.py - SecurityADKAgent with Gemini integration",
+      "tools": "adk/adk_tools.py - ADK tool definitions",
+      "scanners": {
+        "base": "tools/base_tool.py - Base SecurityTool class",
+        "ssl": "tools/ssl_analyzer.py - SSL/TLS analysis",
+        "headers": "tools/security_headers.py - Security headers checking",
+        "additional": "tools/additional_tools.py - 5 more tools",
+        "orchestrator": "tools/final_tools_and_orchestrator.py - Remaining tools + scanner orchestrator"
+      }
+    },
+    "flow": "User Input → CLI → SecurityADKAgent → Gemini Flash → ADK Tools → SecurityScanner → Results → AI Analysis"
+  },
+  "key_classes": {
+    "SecurityPlatformCLI": {
+      "file": "main.py",
+      "purpose": "Main CLI interface with menu system",
+      "methods": ["quick_scan", "chat_mode", "vulnerability_info", "show_help"]
+    },
+    "SecurityADKAgent": {
+      "file": "adk/security_agent.py",
+      "purpose": "Google ADK-powered agent with Gemini Flash integration",
+      "methods": ["scan_website", "chat", "get_scan_summary"]
+    },
+    "SecurityScanner": {
+      "file": "tools/final_tools_and_orchestrator.py",
+      "purpose": "Orchestrates all 10 security tools in parallel",
+      "methods": ["scan"]
+    },
+    "SecurityTool": {
+      "file": "tools/base_tool.py",
+      "purpose": "Base class for all security scanning tools",
+      "abstract_methods": ["_execute_scan"]
+    }
+  },
+  "data_structures": {
+    "Finding": {
+      "fields": ["name", "severity", "description", "location", "evidence", "recommendation", "cvss_score", "cve_ids"]
+    },
+    "ToolResult": {
+      "fields": ["tool_name", "status", "findings", "start_time", "end_time", "error_message"]
+    },
+    "Severity": {
+      "values": ["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFORMATIONAL"]
+    }
+  },
+  "testing_approach": "Backend API testing - Test the security scanning functionality, AI agent responses, tool orchestration, and error handling",
+  "test_scenarios": [
+    "Test SSL/TLS analyzer with valid and invalid certificates",
+    "Test security headers analyzer with various header configurations",
+    "Test port scanner with different port configurations",
+    "Test DNS analyzer with various DNS record configurations",
+    "Test AI agent chat functionality",
+    "Test tool orchestration and parallel execution",
+    "Test error handling for network timeouts and failures",
+    "Test CLI menu navigation and user interactions",
+    "Test scan result aggregation and reporting",
+    "Test vulnerability information retrieval"
+  ],
+  "api_endpoints": [],
+  "notes": "This is a CLI application, not a web API. However, the core functionality can be tested through the SecurityScanner and SecurityADKAgent classes. FastAPI and uvicorn are in requirements but not actively used - the application is command-line based."
+}
+

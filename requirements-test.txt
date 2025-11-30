@@ -1,0 +1,32 @@
+# Test Dependencies for AI Security Platform
+# Install with: pip install -r requirements-test.txt
+
+# Core requirements (from main requirements.txt)
+-r requirements.txt
+
+# Testing Framework
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-cov>=4.1.0
+pytest-mock>=3.11.1
+pytest-timeout>=2.1.0
+
+# Additional Test Utilities
+coverage>=7.3.0
+pytest-html>=3.2.0
+pytest-xdist>=3.3.1  # For parallel test execution
+
+# Mocking and Fixtures
+responses>=0.23.0
+aioresponses>=0.7.4
+faker>=19.0.0
+
+# Code Quality
+flake8>=6.1.0
+black>=23.7.0
+mypy>=1.5.0
+pylint>=2.17.0
+
+# Development Utilities
+ipython>=8.14.0
+ipdb>=0.13.13
